@@ -7,14 +7,14 @@ categories = ["posts"]
 tags = ["libreoffice", "microsoft-office", "productivity", "privacy"]
 keywords = ["libreoffice", "microsoft office alternative", "open source office", "privacy"]
 
-cover = "/images/proton-migration/office-to-libreoffice.webp"
+cover = "office-to-libreoffice.webp"
 # coverCaption = ""
 
 series       = ["Migrating from Microsoft 365 to Proton"]
 series_order = 8
 +++
 
-This series isn't about LibreOffice. It's about reclaiming a setup that doesn't sign me in, count my keystrokes, or shove an AI assistant into every corner. LibreOffice is the bit where the office suite stops being a subscription. No licence nags, no mandatory account, no usage telemetry, no Copilot bolted onto every menu. That's the whole point of this shift. And it's not a fringe move - [several European governments are heading the same way]({{< relref "why-i-left-microsoft-365-for-proton" >}}) for a lot of the same reasons.
+This series isn't about LibreOffice. It's about reclaiming a setup that doesn't sign me in, count my keystrokes, or shove an AI assistant into every corner. LibreOffice is the bit where the office suite stops being a subscription. No licence nags, no mandatory account, no usage telemetry, no Copilot bolted onto every menu. That's the whole point of this shift. And it's not a fringe move - [several European governments are heading the same way]({{< relref "posts/00007-why-i-left-microsoft-365-for-proton/index.md" >}}) for a lot of the same reasons.
 
 ## Install and first impressions
 

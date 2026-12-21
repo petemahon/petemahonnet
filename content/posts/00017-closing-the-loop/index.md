@@ -7,7 +7,7 @@ categories = ["posts"]
 tags = ["proton", "family-plan", "linux", "critique", "series-finale"]
 keywords = ["proton family plan", "proton duo", "proton linux", "proton wishlist"]
 
-cover = "/images/proton-migration/closing-the-loop.webp"
+cover = "closing-the-loop.webp"
 # coverCaption = ""
 
 series       = ["Migrating from Microsoft 365 to Proton"]

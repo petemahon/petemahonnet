@@ -1,0 +1,18 @@
+{{- /*
+  Markdown image render hook.
+  Resolves bundle-relative paths (e.g. ![](photo.webp) inside a page bundle)
+  to the published page resource, so co-located images are emitted and served
+  from the post's own URL. Absolute paths (/images/…) and external URLs fall
+  through to a plain <img>, preserving existing behaviour for non-bundled posts.
+*/ -}}
+{{- $dest := .Destination -}}
+{{- $u := urls.Parse $dest -}}
+{{- $res := "" -}}
+{{- if not $u.IsAbs -}}
+  {{- with .Page.Resources.Get $dest -}}{{- $res = . -}}{{- end -}}
+{{- end -}}
+{{- if $res -}}
+<img src="{{ $res.RelPermalink }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" />
+{{- else -}}
+<img src="{{ $dest | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" />
+{{- end -}}

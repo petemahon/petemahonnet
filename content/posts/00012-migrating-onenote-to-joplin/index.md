@@ -5,7 +5,7 @@ draft = false
 categories = ["posts"]
 tags = ["joplin", "onenote", "notes", "proton-drive", "migration", "open-source", "privacy", "copilot"]
 keywords = ["joplin", "onenote migration", "note-taking", "proton drive sync", "open source notes", "leaving onenote", "copilot opt-out", "para method"]
-cover = "/images/proton-migration/onenote-joplin-migration.webp"
+cover = "onenote-joplin-migration.webp"
 coverCaption = "Less 'migration', more 'jailbreak'."
 series       = ["Migrating from Microsoft 365 to Proton"]
 series_order = 6
@@ -15,7 +15,7 @@ series_order = 6
 
 Getting data out of OneNote is the part of this migration where Microsoft makes you work for it. Unlike OneDrive - where the desktop client will happily sync the entire tree to disk on demand - OneNote has no equivalent "export everything" command. The native export options are notebook-by-notebook, section-by-section, and the formats they offer (`.one` proprietary, `.docx`, `.pdf`, `.mht`) are either useless to Joplin or lossy on the way through. The route I took was OneNote desktop on Windows exporting to `.one` files, then Joplin's native OneNote import on the other side.
 
-![Joplin's File menu showing Import options including ONE - OneNote Notebook](/images/proton-migration/joplin-import-menu.webp)
+![Joplin's File menu showing Import options including ONE - OneNote Notebook](joplin-import-menu.webp)
 
 The scale on my side was modest - three notebooks: a university course notebook with a lot of typed text, screen captures and a handful of PDFs; a professional notebook of call logs and meeting minutes; and a Scouts notebook. No ink, no embedded Excel, no audio. I'd always treated OneNote warily - the proprietary format kept me away from doing anything I couldn't easily get back out - and that paranoia turned out to be useful insurance now.
 
@@ -23,7 +23,7 @@ Joplin imports OneNote content as HTML and CSS, then runs an on-demand HTML-to-M
 
 The most interesting losses are around embedded PDFs. OneNote stores an embedded PDF as a stack of page images plus a link to the file - effectively a screenshot stack. After import those page images come across looking broken in the Joplin note, with the working PDF link sitting alongside them. The fix isn't to repair the broken images - it's to delete them. Joplin has a real PDF renderer that displays the linked file inline in the note, the way a browser would, and it handles it more cleanly than OneNote's screenshot-stack approach ever did. Once the note is cleaned up and contains just the PDF link, the broken image artefacts and the OneNote-generated page images become orphaned attachments - still sitting in Joplin's resources folder, no longer referenced by any note. Joplin does an automatic orphan sweep once they fall outside the Note History retention window (mine's 90 days), so you don't have to chase them manually.
 
-![Joplin Note History settings with 90-day retention enabled](/images/proton-migration/joplin-note-history-90-days.webp)
+![Joplin Note History settings with 90-day retention enabled](joplin-note-history-90-days.webp)
 
 I'm doing this cleanup opportunistically rather than systematically - when I open a note for an actual reason, I tidy it before I leave. Even the Markdown conversion itself leaves notes in a not-quite-finished state: the title appears twice, the date and time end up on separate lines, small repetitive tidy-ups that add up.
 
@@ -37,13 +37,13 @@ The to-do system is where Joplin pulled clearly ahead. OneNote does to-dos as in
 
 Joplin has a plugin ecosystem, which OneNote has no real answer to. YesYouKan turns a note into a working Kanban board just using markdown - same data, different view. The plugin search in Joplin's options screen shows a small crown badge on plugins the Joplin team has reviewed and certified as good and safe. That detail matters more than it sounds: when you've gone to the trouble of leaving M365 for privacy reasons, a plugin system you can't trust would put the whole privacy argument back in question.
 
-![YesYouKan plugin in Joplin's plugin search showing the crown badge for vetted plugins](/images/proton-migration/joplin-plugin-recommended-crown.webp)
+![YesYouKan plugin in Joplin's plugin search showing the crown badge for vetted plugins](joplin-plugin-recommended-crown.webp)
 
 ## Setting up Joplin to sync through Proton Drive
 
 The sync mechanism on the Joplin side is deliberately simple. Joplin can write its database to a regular filesystem folder, and if Proton Drive's Windows desktop client is keeping that folder synced to the cloud, the rest happens for free. My setup is exactly that: Joplin's filesystem sync points at a folder called `Joplin` at the top of my Proton Drive, and the Drive client looks after pushing changes up. There's no WebDAV server in the middle, no Joplin Server to maintain, no extra moving parts beyond what's already running for files generally.
 
-![Joplin synchronisation settings showing File system target and a path inside Proton Drive](/images/proton-migration/joplin-sync-settings.webp)
+![Joplin synchronisation settings showing File system target and a path inside Proton Drive](joplin-sync-settings.webp)
 
 Joplin has its own optional end-to-end encryption layer that you can turn on inside the app, separate from anything Proton does. I haven't enabled it. The data is already encrypted with my keys at the Proton layer, and the only scenario where a second encryption pass would help is one where someone has already got my Proton username, password and 2FA. At that point I'm already cooked, and my notebooks are the least of my problems.
 

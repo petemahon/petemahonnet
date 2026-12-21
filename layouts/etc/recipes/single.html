@@ -195,7 +195,7 @@
   {{- with .Params.diet }}
   "suitableForDiet": {{ . | jsonify }},
   {{- end }}
-  {{- with .Params.keywords }}
+  {{- with .Keywords }}
   "keywords": {{ . | jsonify }},
   {{- end }}
   {{- $n := .Params.nutrition }}

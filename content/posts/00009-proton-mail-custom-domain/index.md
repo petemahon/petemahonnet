@@ -7,14 +7,14 @@ categories = ["posts"]
 tags = ["proton-mail", "email", "custom-domain", "aliases", "dns"]
 keywords = ["proton mail", "custom domain", "catch-all", "aliases", "easy switch"]
 
-cover = "/images/proton-migration/proton-custom-domains.webp"
+cover = "proton-custom-domains.webp"
 coverCaption = "Your Address, Aliases and Catch-all"
 
 series       = ["Migrating from Microsoft 365 to Proton"]
 series_order = 3
 +++
 
-This is part 3 of a series on moving a personal domain from Microsoft 365 to Proton. [Post 1]({{< ref "posts/why-i-left-microsoft-365-for-proton.md" >}}) covered the why, and [post 2]({{< ref "posts/migrating-dns-to-cloudflare.md" >}}) moved DNS to Cloudflare. This post is the heart of the migration - getting Proton Mail working on a custom domain, understanding how Proton's address model differs from what you're used to, and getting your DNS records right so mail delivery is trusted.
+This is part 3 of a series on moving a personal domain from Microsoft 365 to Proton. [Post 1]({{< ref "posts/00007-why-i-left-microsoft-365-for-proton/index.md" >}}) covered the why, and [post 2]({{< ref "posts/00008-migrating-dns-to-cloudflare/index.md" >}}) moved DNS to Cloudflare. This post is the heart of the migration - getting Proton Mail working on a custom domain, understanding how Proton's address model differs from what you're used to, and getting your DNS records right so mail delivery is trusted.
 
 If you've landed here straight from a search engine, the earlier posts aren't prerequisites - you can follow this one standalone, provided you already control your DNS somewhere that lets you add TXT and MX records.
 
@@ -42,23 +42,23 @@ If you haven't done so already, head on over to Proton and sign up for a new acc
 
 You've signed up, or signed in, and you're ready to add your first custom domain. Go to the [Domain](https://account.proton.me/u/0/mail/domain-names) section, click **Add Domain**, and enter your domain name.
 
-![Domain workflow step 1, showing the Domain name entry field](/images/proton-migration/proton-add-domain-1.webp)
+![Domain workflow step 1, showing the Domain name entry field](proton-add-domain-1.webp)
 
 Click **Next**, and copy the value shown under "Value / Data / Points to" by clicking the **Copy** icon on the left side of the text.
 
-![Domain workflow step 2, showing the verification TXT DNS record value](/images/proton-migration/proton-add-domain-2.webp)
+![Domain workflow step 2, showing the verification TXT DNS record value](proton-add-domain-2.webp)
 
 In your Cloudflare DNS Records page, click the **Add Record** button and enter the verification record. **Save** the record and go back to Proton.
 
-![Adding the TXT verification value in Cloudflare](/images/proton-migration/cf-txt-verification.webp)
+![Adding the TXT verification value in Cloudflare](cf-txt-verification.webp)
 
 Click **Next**, and wait for verification.
 
-![Domain workflow step 2, showing toaster message saying "Verification did not succeed, please try again in an hour"](/images/proton-migration/proton-add-domain-3.webp)
+![Domain workflow step 2, showing toaster message saying "Verification did not succeed, please try again in an hour"](proton-add-domain-3.webp)
 
 You can leave your Proton account for some time at this point and come back later. Your Domains page will look like this until the verification process is completed.
 
-![Domains page showing domain not yet verified](/images/proton-migration/proton-add-domain-unverified.webp)
+![Domains page showing domain not yet verified](proton-add-domain-unverified.webp)
 
 I only had to wait a few minutes for my first domain to be verified, but I got impatient with my second one and ended up requesting Proton support to force verification for the second after about 4 hours or so.
 
@@ -74,7 +74,7 @@ Your MX records are how the sender's email client knows how to route emails addr
 
 Go back to the Domain names page, and click **Review** next to your domain. At this point, Domain, Verify and Addresses tab should all be showing green status dots. Click on the MX tab, and copy the value of the first MX record from the list.
 
-![Domain workflow step 4, shows the list of required MX records](/images/proton-migration/proton-mx-records.webp)
+![Domain workflow step 4, shows the list of required MX records](proton-mx-records.webp)
 
 Head on over to your Cloudflare Domain Records page. 
 
@@ -84,7 +84,7 @@ Retaining the Microsoft one whilst we add the Proton ones is key to ensuring you
 
 Create your two new Proton MX type records in Cloudflare. The first one is shown below. Be sure to enter the correct priority for the second entry. Click **Save** when done.
 
-![Cloudflare dashboard showing the first Proton MX record being created](/images/proton-migration/cf-mx-records.webp)
+![Cloudflare dashboard showing the first Proton MX record being created](cf-mx-records.webp)
 
 You shouldn't need to wait long for the next step, as Proton seems to validate MX records immediately. Click **Next** to go to the SPF tab.
 
@@ -94,7 +94,7 @@ You shouldn't need to wait long for the next step, as Proton seems to validate M
 
 SPF is an authentication mechanism. It allows recipients of your emails to know that an email from your domain came from an authorised mail server. If you don't have one, anyone can send email from your domain and it won't be possible to tell if it came from a legitimate source.
 
-![Domain Workflow Step 5, shows Proton's required SPF settings](/images/proton-migration/proton-spf-records.webp)
+![Domain Workflow Step 5, shows Proton's required SPF settings](proton-spf-records.webp)
 
 **Important to note here**: If you were setting up your custom domain from scratch (never had email configured previously), you would use the exact settings provided by Proton. However, you are in a transition phase and need to ensure emails can be sent by *both* Microsoft Exchange and Proton, just in case we have an issue and need to rollback. 
 
@@ -102,7 +102,7 @@ Proton suggests adding `v=spf1 include:_spf.protonmail.ch ~all`, so we add the M
 
 Ensure you set this up as a TXT type DNS record.
 
-![Cloudflare dashboard showing setup of SPF record](/images/proton-migration/cf-spf-records.webp)
+![Cloudflare dashboard showing setup of SPF record](cf-spf-records.webp)
 
 ### DKIM (DomainKeys Identified Mail)
 
@@ -130,13 +130,13 @@ Additionally, some companies' secure email gateways do the verifications **befor
 
 Let's go to the DKIM tab in the Domains section of Proton and start copying the records to Cloudflare.
 
-![Domain Workflow Step 6, shows Proton's required DKIM settings](/images/proton-migration/proton-dkim-records.webp)
+![Domain Workflow Step 6, shows Proton's required DKIM settings](proton-dkim-records.webp)
 
 If Microsoft DKIM was set up correctly, you would have two CNAME records already in place for there, named `selector1._domainkey` and `selector2._domainkey`. These need to stay for now, same as the SPF records. 
 
 Ensure you set these up as CNAME type DNS records.
 
-![Cloudflare Dashboard showing setup of DKIM records](/images/proton-migration/cf-dkim-records.webp)
+![Cloudflare Dashboard showing setup of DKIM records](cf-dkim-records.webp)
 
 Do this for all three DKIM records, and click **Next**.
 
@@ -146,7 +146,7 @@ If you had a DMARC record set up before, you can likely keep the same record. No
 
 A DMARC DNS record allows a sender to indicate that their messages are protected by SPF and DKIM, and tells the recipient mail server what to do if both of those authentication methods fails – such as junk/quarantine or reject the message. DMARC limits or eliminates the recipient's exposure to potentially fraudulent or harmful messages. It also provides a way for the email receiver to report back to the sender about messages that pass or fail DMARC evaluation.
 
-![Domain Workflow Step 6, shows Proton's required DMARC settings](/images/proton-migration/proton-dmarc-records.webp)
+![Domain Workflow Step 6, shows Proton's required DMARC settings](proton-dmarc-records.webp)
 
 In this case, you might want visibility of who is potentially spoofing your domain. I recommend signing up to another amazing free service called [PostMark](https://postmarkapp.com). The free trial will continue after 14 days, and gracefully degrade to a free "Developer" tier. This allows up to 100 emails a month. I've never run into issues with this for my personal domains and I've been using it now for 6 years. You will receive a weekly email digest telling you how many emails were sent in that week using your domain name, and how many passed/failed SPF/DKIM checks. If you spot a domain sending emails as your domain, you know something might be up and can investigate further.
 
@@ -166,7 +166,7 @@ Let me break that down.
 
 Save your DMARC record at Cloudflare and ensure it is a TXT type record.
 
-![Cloudflare Dashboard showing setup of DMARC record](/images/proton-migration/cf-dmarc-records.webp)
+![Cloudflare Dashboard showing setup of DMARC record](cf-dmarc-records.webp)
 
 ## Aliases vs catch-all - when each makes sense
 
@@ -174,7 +174,7 @@ You need an alias when you want to **send** an email under that identity. If you
 
 Add your aliases at https://account.proton.me/u/0/mail/identity-addresses. Scroll to My Addresses and click Add
 
-![Adding an alias in Proton](/images/proton-migration/proton-add-alias.webp)
+![Adding an alias in Proton](proton-add-alias.webp)
 
 In the list below, you should see at least three active addresses if you have added an alias. One with a Proton domain, the primary email for your domain (main mailbox identity), and your alias. You can set any of the non-default addresses to be your Default. When you send a new message, all of your addresses are in the drop-down in the From: field in your email (a small UX win over Outlook!).
 
@@ -203,6 +203,6 @@ Most people who go down this road end up using both. Catch-all as the safety net
 
 If you chose to set up a Catch-All, your domain page will now have all green statuses against the domain.
 
-![Proton Domain status showing fully setup and working with Catch-All enabled](/images/proton-migration/proton-domain-list.webp)
+![Proton Domain status showing fully setup and working with Catch-All enabled](proton-domain-list.webp)
 
 {{< proton-referral >}}

@@ -8,14 +8,14 @@ categories = ["posts"]
 tags = ["proton-mail", "email", "microsoft-365", "migration", "easy-switch"]
 keywords = ["easy switch", "m365 migration", "proton mail import", "mx cutover"]
 
-cover = "/images/proton-migration/proton-migrating-mailboxes.webp"
+cover = "proton-migrating-mailboxes.webp"
 coverCaption = "A surprisingly easier task than expected"
 	
 series       = ["Migrating from Microsoft 365 to Proton"]
 series_order = 4
 +++	
 
-*This is where data actually moves. [Post 3]({{< ref "posts/proton-mail-custom-domain.md" >}}) got Proton set up on your custom domain and your DNS records trusted; this post is the cutover itself - pulling mail across from M365. If you've arrived here from a search engine, note that the earlier posts aren't prerequisites if you already have Proton on a custom domain with MX records created but not yet live.*
+*This is where data actually moves. [Post 3]({{< ref "posts/00009-proton-mail-custom-domain/index.md" >}}) got Proton set up on your custom domain and your DNS records trusted; this post is the cutover itself - pulling mail across from M365. If you've arrived here from a search engine, note that the earlier posts aren't prerequisites if you already have Proton on a custom domain with MX records created but not yet live.*
 
 ## Before you start
 
@@ -37,7 +37,7 @@ Your domain's nameservers are pointing to Cloudflare. In your Cloudflare Domain 
 | TXT | All | @ | "v=spf1 include:_spf.protonmail.ch include:spf.protection.outlook.com ~all" | |
 | TXT | Proton | @ | "protonmail-verification=XXX" | |
 
-If you're happy that you can send and receive mails with Proton, let's proceed with the data migration. If anything is missing, go back to [Post 3]({{< ref "posts/proton-mail-custom-domain.md" >}}). 
+If you're happy that you can send and receive mails with Proton, let's proceed with the data migration. If anything is missing, go back to [Post 3]({{< ref "posts/00009-proton-mail-custom-domain/index.md" >}}). 
 
 **Note**: If you decided in the last step to keep M365 mail servers with a higher priority than Proton, you will need to fix that before going any further, and wait at least as long as the maximum TTL on all 3 MX records before going to the next step. This will ensure that all your incoming mails are routing to Proton, and that the migration from M365 is not a moving target.
 
@@ -51,39 +51,39 @@ Proton have created an import tool which does not require you to export PSTs. Ea
  
 To access it, go to Settings → [Import via Easy Switch](https://account.proton.me/u/0/mail/easy-switch). Click the Outlook icon, ensure Outlook is chosen as a provider, with your Email, Contacts and Calendar selected for import. Click **Continue**.
 
-![Modal popup showing initial Outlook import screen in Proton](/images/proton-migration/proton-easy-switch-1.webp)
+![Modal popup showing initial Outlook import screen in Proton](proton-easy-switch-1.webp)
 
 Enter the email address of the first mailbox that you wish to port across and click **Next**.
 
-![M365 login screen](/images/proton-migration/proton-easy-switch-2.webp)
+![M365 login screen](proton-easy-switch-2.webp)
 
 The next screen is where the M365 Tenant Admin logs in and grants "Consent on behalf of your organization". Be sure to tick the box if you have more than one user who will need to perform the same action. Click **Accept**.	
 
-![M365 Enterprise Application permissions consent screen](/images/proton-migration/proton-easy-switch-3.webp)
+![M365 Enterprise Application permissions consent screen](proton-easy-switch-3.webp)
 
 There are a few decisions to make as you migrate your information. 
 
-![Initial page showing all settings for customising the mail import](/images/proton-migration/proton-mail-import-customise-1.webp)
+![Initial page showing all settings for customising the mail import](proton-mail-import-customise-1.webp)
 
 1. Choose a label to be applied to all your imported messages. Apart from the usefulness of the visual impact of your migrated data being clearly identifiable, it allows Proton to ensure a clean rollback in case something fails.
 
-![Editing the label text and colour for imported mail](/images/proton-migration/proton-mail-import-customise-2.webp)
+![Editing the label text and colour for imported mail](proton-mail-import-customise-2.webp)
 
 2. Even if you only have one mailbox, you still need to map your imported emails to one of your Proton email addresses. I am not sure what this choice actually does, as the import retained all of my catch-all addresses to which old emails were addressed. There isn't any further information offered on the Proton site in this regard. Anyway, safe to leave this at the default. 
 
-![Selecting the destination email address for messages](/images/proton-migration/proton-mail-import-customise-3.webp)
+![Selecting the destination email address for messages](proton-mail-import-customise-3.webp)
 
 3. Choose the time period to import. I imported all my messages. However, if you want to do a short test, you could choose last month's messages and rollback if needed. This all happens directly between Proton and M365, so there is no concern if your bandwidth is constrained.
 
-![Selecting the time period for importing mail - all, 12 months, 6 months, 3 months or 1 month](/images/proton-migration/proton-mail-import-customise-4.webp)
+![Selecting the time period for importing mail - all, 12 months, 6 months, 3 months or 1 month](proton-mail-import-customise-4.webp)
 
 4. Choose the mailbox folders you wish to transfer from M365. Core folders like Inbox, Archive, Sent and Drafts are locked down and will map 1-to-1. Some of the M365/Outlook/Teams/Skype specific folders I chose to delete before migration, like Sync Errors, Conversation History etc. Any additional folders you have can be mapped as desired. Some folders, like *Snoozed*, cannot be deleted from M365 so I de-selected these from the import.
 
-![Choosing the mailbox folders from M365 to import and mapping them to Proton folders](/images/proton-migration/proton-mail-import-customise-5.webp)
+![Choosing the mailbox folders from M365 to import and mapping them to Proton folders](proton-mail-import-customise-5.webp)
 
 5. Contacts import is straightforward, and didn't need any customisation. All contacts in my email were selected for migration. If you have more than 10,000 contacts, I would suggest these be exported into a CSV and re-imported to Proton manually.
 
-![Tickbox option available to import Contacts](/images/proton-migration/proton-mail-import-customise-6.webp)
+![Tickbox option available to import Contacts](proton-mail-import-customise-6.webp)
 
 6. Proton has a default calendar. It's important to note here that in order to not create a new, separate calendar, you need to select the *Merge* option in this step. If you accidentally import the data and create a new calendar, there is no out-of-the-box feature to merge your calendars in Proton at a later stage. 
 
@@ -94,7 +94,7 @@ There are a few decisions to make as you migrate your information.
 
     **Note**: If you accidentally create a second calendar, go to [Settings → Import and Export](https://account.proton.me/u/0/calendar/import-export) and Export all events from the unwanted calendar to an ICS file, re-import to the correct calendar, and delete the unwanted calendar.
 
-![Calendar import customisation with merge options](/images/proton-migration/proton-mail-import-customise-7.webp)
+![Calendar import customisation with merge options](proton-mail-import-customise-7.webp)
 
 ## Running the import in the background
 
@@ -102,7 +102,7 @@ Easy Switch runs on Proton's infrastructure, not your browser. The import will r
 
 That's it! If something goes wrong at this stage, you can use the buttons in the [Import via Easy Switch](https://account.proton.me/u/0/mail/easy-switch) screen to undo the import.
 
-![List of Imports done using Easy Switch](/images/proton-migration/proton-mail-import-customise-8.webp)
+![List of Imports done using Easy Switch](proton-mail-import-customise-8.webp)
 
 ## Setting up domain-based filters
 
@@ -110,7 +110,7 @@ Once mail from both your domains is sitting in Proton, you'll likely want filter
 
 Open Settings → Filters → Add filter: the condition (recipient address contains @yourdomain.com), the action (apply label YourDomain.com). This filtering and labelling combines with your per-domain catch-all(s), so every alias gets caught regardless of which address the sender used. Create one filter per domain.
 
-![Proton filter creation screen showing domain-based labelling rule](/images/proton-migration/proton-filter-domain-label.webp)
+![Proton filter creation screen showing domain-based labelling rule](proton-filter-domain-label.webp)
 
 ## Calendar housekeeping after import
 
@@ -120,13 +120,13 @@ Easy Switch brings calendar events across, but a few things need manual attentio
 
     If you only need to share "View" permissions for your calendar, Proton lets you "Create link" as in the image below. However, to share edit access, or to share view access only with a specific authenticated user, you can only share with a Proton user. This aligns with the M365 model.
 
-![Proton calendar settings showing calendar sharing options](/images/proton-migration/proton-calendar-shares.webp)
+![Proton calendar settings showing calendar sharing options](proton-calendar-shares.webp)
 
 - *External calendar subscriptions* - ICS feeds for sports fixtures, public holidays, work calendars from other tenants and any other additional calendars will need to be added again under Settings → Calendars → Add calendar from URL.
 
     Tiny gripe - Proton doesn't have public holidays for every country just yet.
 
-![Proton calendar settings showing shared calendars and external subscriptions](/images/proton-migration/proton-calendar-shares-subscriptions.webp)
+![Proton calendar settings showing shared calendars and external subscriptions](proton-calendar-shares-subscriptions.webp)
 
 - *In-flight RSVPs* - Invitations that arrived in M365 between MX cutover and the Easy Switch import. If you followed the guides in this article series the propagation gap should be small, but it's worth checking the old mailbox for invites you accepted that haven't surfaced on the Proton calendar yet. You can always run another calendar-only import to pull anything from the past week if needed.
 
@@ -156,11 +156,11 @@ If you signed up to Postmark, after a week, and each week thereafter, you will r
 
 The header tells you at a glance how many mails were recorded as being sent by your domain (this may not be 100% accurate if the recipient mail server is not compliant with DMARC standards). The number in the middle is the important one. Anything less than 100% is worth a closer look.
 
-![Postmark email header showing how many mails sent, and the compliance rate](/images/proton-migration/postmark-header.webp)
+![Postmark email header showing how many mails sent, and the compliance rate](postmark-header.webp)
 
 If you wanted to delve further into the detail, each source of your email is then listed in the body below. If you were continuing to send from M365, and perhaps used another system to send emails from your domain, these would show up in the *Your sources* section:
 
-![Postmark email body showing the source of emails sent from your domain, and the SPF and DKIM success rate for each source](/images/proton-migration/postmark-body.webp)
+![Postmark email body showing the source of emails sent from your domain, and the SPF and DKIM success rate for each source](postmark-body.webp)
 
 Knowing which servers are sending emails on your behalf can help to surface some old systems that you forgot to switch off, or even expose shadow IT in your organisation.
 
@@ -222,6 +222,6 @@ Option 2 for now, transitioning to Option 4 once I've purged the data. I want th
 
 ## Next steps
 
-The next [post]({{< ref "posts/multiple-m365-mailboxes-one-proton-license.md" >}}) talks about a rather common scenario - Shared Mailbox migration.
+The next [post]({{< ref "posts/00011-multiple-m365-mailboxes-one-proton-license/index.md" >}}) talks about a rather common scenario - Shared Mailbox migration.
 
 {{< proton-referral >}}

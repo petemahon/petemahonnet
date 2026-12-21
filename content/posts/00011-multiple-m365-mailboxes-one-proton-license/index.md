@@ -7,14 +7,14 @@ categories = ["posts"]
 tags = ["proton-mail", "email", "microsoft-365", "migration", "shared-mailboxes"]
 keywords = ["shared mailbox", "proton mail", "m365 migration", "single license"]
 
-cover = "/images/proton-migration/proton-migrating-shared-mailboxes.webp"
+cover = "proton-migrating-shared-mailboxes.webp"
 coverCaption = "Not quite a hack!"
 
 series       = ["Migrating from Microsoft 365 to Proton"]
 series_order = 5
 +++
 
-*If you've arrived here from a search engine looking specifically for the shared-mailbox question, the short version is: yes, you can migrate two M365 mailboxes onto one Proton license, and you do it by temporarily moving the license between users in M365 rather than buying a second seat anywhere. The longer version assumes you've already done the basic Proton setup - both custom domains added and verified, MX records pointing at Proton, your primary mailbox already imported via Easy Switch. If any of that isn't true, the [previous post]({{< ref "posts/migrating-inbox-from-m365-to-proton.md" >}}) covers the standard single-mailbox flow first.*
+*If you've arrived here from a search engine looking specifically for the shared-mailbox question, the short version is: yes, you can migrate two M365 mailboxes onto one Proton license, and you do it by temporarily moving the license between users in M365 rather than buying a second seat anywhere. The longer version assumes you've already done the basic Proton setup - both custom domains added and verified, MX records pointing at Proton, your primary mailbox already imported via Easy Switch. If any of that isn't true, the [previous post]({{< ref "posts/00010-migrating-inbox-from-m365-to-proton/index.md" >}}) covers the standard single-mailbox flow first.*
 
 ## The setup I was starting from
 
@@ -58,17 +58,17 @@ The whole sequence took me an evening. The 30-day clock starts ticking the momen
 
 After both imports finish, you have a single merged Proton inbox. Mail from `mahon.pro` and mail from `petemahon.net` arrive in the same stream, sorted chronologically, but each message carries the import label you assigned, so the two batches stay visibly distinct at a glance.
 
-![Two emails in the Proton inbox showing PeteMahon.net and Mahon.pro labels in different colours](/images/proton-migration/proton-merged-inbox-labels.webp)
+![Two emails in the Proton inbox showing PeteMahon.net and Mahon.pro labels in different colours](proton-merged-inbox-labels.webp)
 
 The original *To* and *From* addresses on every imported message are preserved exactly as they were in M365. A mail that was sent to `bills@petemahon.net` still shows as having been addressed to `bills@petemahon.net` - Proton doesn't rewrite the headers to point at your primary address. Search, threading, and any "where did this come from" forensics all behave naturally. The labels are the visible marker; the underlying address data is intact.
 
-Proton's filters can label incoming mail automatically based on the recipient address or domain, so you can set a filter that says *"any mail addressed to `*@petemahon.net` gets the **PeteMahon.net** label"* and the two domains stay partitioned indefinitely, not just for the historical batch. Setup details are in the [previous post]({{< ref "posts/migrating-inbox-from-m365-to-proton.md" >}}#filters) - worth doing once and forgetting about.
+Proton's filters can label incoming mail automatically based on the recipient address or domain, so you can set a filter that says *"any mail addressed to `*@petemahon.net` gets the **PeteMahon.net** label"* and the two domains stay partitioned indefinitely, not just for the historical batch. Setup details are in the [previous post]({{< ref "posts/00010-migrating-inbox-from-m365-to-proton/index.md" >}}#filters) - worth doing once and forgetting about.
 
 ### Sending and replying
 
 The compose window has a *From* dropdown listing every address available to you - both domains, every address you've set up on each, and aliases. Pick the one you want to send from. For replies, Proton automatically replies *as* the address the mail was originally addressed to, provided that address exists on your account; if it doesn't, you'll fall back to your primary. This is the same behaviour M365 offered, so if you're coming from a multi-address Outlook setup, nothing about your daily flow changes.
 
-![Proton compose window showing the From dropdown with both domain addresses available](/images/proton-migration/proton-from-dropdown.webp)
+![Proton compose window showing the From dropdown with both domain addresses available](proton-from-dropdown.webp)
 
 ### Catch-all on both domains
 
@@ -92,6 +92,6 @@ Beyond those four, nothing in daily use felt like a compromise. Send-as works th
 
 ## Next steps
 
-The next [post]({{< ref "posts/moving-onedrive-files-to-proton-drive.md" >}}) tackles the OneDrive-to-Proton-Drive migration - by which point your M365 license is back on its original mailbox, ready for the file move.
+The next [post]({{< ref "posts/00013-moving-onedrive-files-to-proton-drive/index.md" >}}) tackles the OneDrive-to-Proton-Drive migration - by which point your M365 license is back on its original mailbox, ready for the file move.
 
 {{< proton-referral >}}

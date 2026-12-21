@@ -5,7 +5,7 @@ draft = false
 categories = ["posts"]
 tags = ["proton-drive", "onedrive", "sharepoint", "teams", "proton-docs", "files", "cloud-storage", "migration", "privacy"]
 keywords = ["proton drive", "onedrive migration", "sharepoint migration", "teams files migration", "cloud storage", "proton docs", "end-to-end encryption", "local search index", "leaving microsoft 365"]
-cover = "/images/proton-migration/m365-onedrive-to-proton-drive.webp"
+cover = "m365-onedrive-to-proton-drive.webp"
 # coverCaption = ""
 series       = ["Migrating from Microsoft 365 to Proton"]
 series_order = 7
@@ -15,7 +15,7 @@ series_order = 7
 
 Getting every file out of OneDrive and onto local disk is the foundation step; Proton Drive's client needs to see real files, not placeholders to files only in the cloud. The OneDrive client allows you to set your top folders to *Always keep on this device*, which will pull all your files down. If you have huge local diskspace, you might select them all at once for downloading.
 
-![Setting "Always keep on this device" on the OneDrive folder in Windows Explorer](/images/proton-migration/onedrive-always-keep-on-device.webp)
+![Setting "Always keep on this device" on the OneDrive folder in Windows Explorer](onedrive-always-keep-on-device.webp)
 
 Two things to plan for before you start. First, disk space: if you're going to copy straight from the local OneDrive folder into Proton Drive in a single pass, you need roughly 2× your OneDrive footprint free locally, because both copies coexist until you delete the OneDrive side. Without that headroom (and more for any application metadata), you'll have to resort to moving in chunks.
 
@@ -39,7 +39,7 @@ Once the local copy is genuinely local, the upload itself is straightforward. On
 
 If, like me, you also maintain your Windows "special" folders in OneDrive (Desktop, Downloads, Pictures, Videos etc), these are easily moved to Proton Drive. Right click the special folder in question, select the Location tab, and click Move. Navigate to the same folder in Proton that you just copied, select and Save. Click Apply. Windows will ask you if you want to copy the contents: unless you've left a big gap between your data copy and this step, you don't need to move any files again.
 
-![Windows folder properties, showing the location tab and actual storage location of the Desktop folder](/images/proton-migration/windows-move-folder-location.webp)
+![Windows folder properties, showing the location tab and actual storage location of the Desktop folder](windows-move-folder-location.webp)
 
 ## Sharing links - how Proton Drive compares
 
@@ -47,11 +47,11 @@ OneDrive and SharePoint share a fairly rich sharing model, depending on the leve
 
 **Note**: Those controls - password, expiry, view-or-edit - apply to *public links*. When you share a folder directly with another Proton user by their email address, there's no expiry to set and no password to attach; the access just exists until you remove it. So if you share with a specific person and later change your mind, you have to remember to go back and revoke their access manually. Public links forget about themselves on the date you set; named-user shares don't.
 
-![Proton Drive public link share dialog showing password, expiry, and permission controls](/images/proton-migration/proton-drive-share-dialog.webp)
+![Proton Drive public link share dialog showing password, expiry, and permission controls](proton-drive-share-dialog.webp)
 
 Visibility of shares is also handled differently. Proton Drive's left-hand menu has *Shared* (links and folders you've shared *out*) and *Shared with me* (things others have shared *to* you) as two separate top-level entries. Both are one click away from anywhere in the app. OneDrive's *Shared* menu lumps the two together and makes you click into a sub-tab to see what *you* have shared out - easy to forget about, easy to lose track of, and most people I've dealt with never knew it was there. Putting "what am I exposing" on the front page is a small UX choice with an obvious privacy logic behind it: the things you should periodically audit are the things you should be able to find without hunting.
 
-![Proton Drive's left-hand menu with Shared and Shared with me as separate entries](/images/proton-migration/proton-drive-menu-tree.webp)
+![Proton Drive's left-hand menu with Shared and Shared with me as separate entries](proton-drive-menu-tree.webp)
 
 The structural difference is who you can share *to*. OneDrive leans on your M365 tenant - there's an implicit directory of colleagues, and "share with people in your organisation" does useful work without you naming anyone. Proton has no equivalent. Every share is either a public link that anyone holding it can open, or a share to a specific person by their Proton email address. That second route means the people you intend to collaborate with need Proton accounts of their own. For one-off "here's a file, take a look" sharing it makes no difference - the public link works the same as it did in OneDrive. For ongoing collaboration with the same handful of people, it's a real prerequisite to flag with them up front. This is a hard design choice, incorporating the Principle of Least Privilege, which I really like. 
 
@@ -65,7 +65,7 @@ The honest answer about what you give up depends on which bits of M365 you actua
 
 Proton Drive search works the same way. The first time you open Drive in a browser or app and click into the search field, it indexes your file metadata locally and that index lives in that browser, on that device. Open Drive on a different device and the indexing happens again there. It's a small one-time wait per device, and after that, search works offline against your local index.
 
-![Proton Drive indexing files locally in the browser](/images/proton-migration/proton-drive-indexing.webp)
+![Proton Drive indexing files locally in the browser](proton-drive-indexing.webp)
 
 What this means in practice is a **real change** in how you find things. Server-side full-text search inside document bodies isn't part of the deal. If you live in PDFs and need to search their contents, the answer is to keep them locally and let your operating system's indexer do that job - Spotlight on Mac, Windows Search on Windows. That's a tradeoff I'm comfortable making, and Proton will suit anyone with reasonably mature file and folder discipline. If your habit was to dump everything into one library and rely on M365 to find a phrase from inside a document three years later, this is the part of the migration that needs the most adjustment.
 

@@ -7,14 +7,14 @@ categories = ["posts"]
 tags = ["dns", "cloudflare", "microsoft-365", "infrastructure"]
 keywords = ["dns migration", "cloudflare", "microsoft 365 dns"]
 
-cover = "/images/proton-migration/cf_domain_add.webp"
+cover = "cf_domain_add.webp"
 coverCaption = "Changing Nameservers"
 
 series       = ["Migrating from Microsoft 365 to Proton"]
 series_order = 2
 +++
 
-In [the previous post]({{< ref "posts/why-i-left-microsoft-365-for-proton.md" >}}) I wrote about why I was leaving Microsoft 365. The first practical step was moving DNS off Microsoft's infrastructure.
+In [the previous post]({{< ref "posts/00007-why-i-left-microsoft-365-for-proton/index.md" >}}) I wrote about why I was leaving Microsoft 365. The first practical step was moving DNS off Microsoft's infrastructure.
 
 ## Why Cloudflare
 
@@ -46,7 +46,7 @@ If you haven't previously signed up with Cloudflare, do so now. Ideally, don't u
 
 Once logged in, head over to the Domains section and click Add Domain. You can choose to fully transfer your domain to Cloudflare and have them as your registrar, but for this purpose, I chose to simply connect my domain.
 
-![Cloudflare's Add Domain introduction screen](/images/proton-migration/cf-add-domain.webp)
+![Cloudflare's Add Domain introduction screen](cf-add-domain.webp)
 
 The default settings were fine, as I was planning on copying the existing settings across, as-is, before we change to Proton. However, to be on the safe side, change the option from Import DNS records automatically to "Upload a DNS Zone file". Cloudflare didn't pick up all of my records with the automated scan, leaving a few M365-specific records behind.
 
@@ -68,7 +68,7 @@ To check the records yourself, you can use [command line tools](https://www.comm
 
 Enter your domain name in MXToolbox, choose DNS Check from the drop down menu, and click DNS Check:
 
-![MXToolbox Supertool screengrab, showing Cloudflare nameservers for the domain petemahon.net](/images/proton-migration/mxtoolbox-supertool.webp)
+![MXToolbox Supertool screengrab, showing Cloudflare nameservers for the domain petemahon.net](mxtoolbox-supertool.webp)
 
 If this is showing Cloudflare servers, but Cloudflare hasn't updated yet - be patient. Go back to Cloudflare in a few minutes and refresh the page.
 
@@ -76,11 +76,11 @@ Once it's all verified, you're good to go. Leave the records intact on the Micro
 
 ## Gotchas I hit
 
-- **TTL (Time to Live)**: Check that none of your M365-related records (MX, SPF, DKIM, DMARC) have a TTL longer than 3600 seconds (1 hour) before you cut over. TTL tells resolvers how long to cache a DNS answer - DNS being the internet's phonebook that translates names like `petemahon.net` into addresses your mail client can actually reach. A long TTL means old answers stick around. I'd forgotten my MX records were set to 86,400 seconds - a full 24 hours - which would have left mail hitting the old Microsoft servers for a day after the cutover. This matters in [post 3]({{< ref "posts/proton-mail-custom-domain.md" >}}) when we flip MX records to Proton.
+- **TTL (Time to Live)**: Check that none of your M365-related records (MX, SPF, DKIM, DMARC) have a TTL longer than 3600 seconds (1 hour) before you cut over. TTL tells resolvers how long to cache a DNS answer - DNS being the internet's phonebook that translates names like `petemahon.net` into addresses your mail client can actually reach. A long TTL means old answers stick around. I'd forgotten my MX records were set to 86,400 seconds - a full 24 hours - which would have left mail hitting the old Microsoft servers for a day after the cutover. This matters in [post 3]({{< ref "posts/00009-proton-mail-custom-domain/index.md" >}}) when we flip MX records to Proton.
 
 - **Cloudflare Proxy Feature**: Most DNS records which we will change during this exercise should NOT be proxied with Cloudflare. If your website is hosted on a server and you wish to take advantage of the security features, switch this on in the record editing screen, shown below. However, if like me you are using a provider like Github pages, you don't need to proxy the data. 
 
-![Example showing Cloudflare's DNS editing screen with Proxy feature toggle](/images/proton-migration/cf-proxy-domain.webp)
+![Example showing Cloudflare's DNS editing screen with Proxy feature toggle](cf-proxy-domain.webp)
 
 Once you've finalised the migration of your DNS data, you're ready for the next step.
 

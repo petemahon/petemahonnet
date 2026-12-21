@@ -7,7 +7,7 @@ categories = ["posts"]
 tags = ["proton-vpn", "proton-meet", "wireguard", "privacy", "video-conferencing", "e2ee"]
 keywords = ["proton vpn", "proton meet", "wireguard", "teams alternative", "end-to-end encryption", "video conferencing", "bundled services"]
 
-cover = "/images/proton-migration/meet-anv-vpn.webp"
+cover = "meet-anv-vpn.webp"
 coverCaption = "As if the migration wasn't already sweet enough!"
 
 series       = ["Migrating from Microsoft 365 to Proton"]

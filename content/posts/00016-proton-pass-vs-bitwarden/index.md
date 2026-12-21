@@ -7,7 +7,7 @@ categories = ["posts"]
 tags = ["bitwarden", "proton", "password-manager", "privacy", "fido"]
 keywords = ["bitwarden", "proton pass", "password manager", "two-vendor strategy", "fido2"]
 
-cover = "/images/proton-migration/proton-vs-bitwarden.webp"
+cover = "proton-vs-bitwarden.webp"
 coverCaption = ""
 
 series       = ["Migrating from Microsoft 365 to Proton"]
@@ -62,7 +62,7 @@ There are two kinds of alias I use, and they're managed in opposite places.
 
 **Send-from aliases** are real Proton aliases on my custom domains, created in Proton's Identity and addresses settings the proper way. These are addresses I want to *send* mail from - things like `family@petemahon.net` or specific service-facing addresses tied to my professional identity. Proton creates them, Proton owns them, and they appear in the From: dropdown when I compose. But the credential that goes alongside that alias for whatever service uses it (password, 2FA seed, recovery codes) lives in Bitwarden, in the entry for that service. Proton owns the alias; Bitwarden owns the secret.
 
-**Receive-only aliases** are the catch-all pattern I described in [post 3]({{< ref "posts/proton-mail-custom-domain.md" >}}). For a web app, promotional signup, a newsletter, or anything I'm never going to send *from*, I generate a random local-part - either using Bitwarden's username generator or just typing something memorable - and use it as `whatever@mahon.pro`. The catch-all delivers it; I never had to register the alias anywhere. Bitwarden stores the full email address alongside the password, so the unique-per-service identifier is still tracked, still searchable, still revocable. If `chair-store-2024@mahon.pro` starts attracting spam, I know exactly which service leaked it, and I can put a filter on that exact address to bin further mail without affecting anything else.
+**Receive-only aliases** are the catch-all pattern I described in [post 3]({{< ref "posts/00009-proton-mail-custom-domain/index.md" >}}). For a web app, promotional signup, a newsletter, or anything I'm never going to send *from*, I generate a random local-part - either using Bitwarden's username generator or just typing something memorable - and use it as `whatever@mahon.pro`. The catch-all delivers it; I never had to register the alias anywhere. Bitwarden stores the full email address alongside the password, so the unique-per-service identifier is still tracked, still searchable, still revocable. If `chair-store-2024@mahon.pro` starts attracting spam, I know exactly which service leaked it, and I can put a filter on that exact address to bin further mail without affecting anything else.
 
 The split lines up with the architectural division. Things I want to *send* as need real aliases at the mail provider; things I only want to *receive* as can be invented at signup time and live in the password manager. Proton is the system of record for the former, Bitwarden for the latter, and neither has to know about the other for the workflow to function. 
 

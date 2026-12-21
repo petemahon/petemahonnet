@@ -7,7 +7,7 @@ categories = ["posts"]
 tags = ["proton", "microsoft-365", "privacy", "email"]
 keywords = ["proton", "microsoft 365", "migration", "privacy"]
 
-cover = "/images/proton-migration/proton_header.webp"
+cover = "proton_header.webp"
 coverCaption = "Moving from the M365 ecosystem to Proton"
 
 series       = ["Migrating from Microsoft 365 to Proton"]
