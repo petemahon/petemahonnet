@@ -3,9 +3,9 @@ title = "The Tailscale Fallout from Removing My Domain from Microsoft 365"
 date = 2026-12-21T14:00:00+04:00
 draft = false
 
-categories = \["posts"]
-tags = \["tailscale", "microsoft-365", "entra-id", "identity", "sysadmin"]
-keywords = \["tailscale access controls", "tailscale microsoft login", "remove custom domain microsoft 365", "tailscale ssh not working", "onmicrosoft.com"]
+categories = ["posts"]
+tags = ["tailscale", "microsoft-365", "entra-id", "identity", "sysadmin"]
+keywords = ["tailscale access controls", "tailscale microsoft login", "remove custom domain microsoft 365", "tailscale ssh not working", "onmicrosoft.com"]
 
 # Optional cover image (supported by your single.html)
 
@@ -19,7 +19,7 @@ If you sign in to Tailscale with a Microsoft account, and you've removed your cu
 
 ## What I saw
 
-I still use Azure (Entra ID) to sign in to Tailscale. When I \[moved off Microsoft 365]({{< ref "posts/00010-migrating-inbox-from-m365-to-proton/index.md" >}}) and removed my custom domain, that sign-in carried on working, so I thought no more about it. The login flow automatically started using my onmicrosoft.com domain and authentication worked fine. As far as Tailscale was concerned, the tenant ID and the user account were the same. 
+I still use Azure (Entra ID) to sign in to Tailscale. When I [moved off Microsoft 365]({{< ref "posts/00010-migrating-inbox-from-m365-to-proton/index.md" >}}) and removed my custom domain, that sign-in carried on working, so I thought no more about it. The login flow automatically started using my onmicrosoft.com domain and authentication worked fine. As far as Tailscale was concerned, the tenant ID and the user account were the same. 
 
 The problem didn't show up straight away. At some point, and I don't know when, RustDesk stopped working. My guess is that it lines up with however long Tailscale lets a device go before it has to sign in again ([180 days by default](https://tailscale.com/docs/features/access-control/key-expiry)), but it is only a guess. Most likely it stopped working as soon as I removed the custom domain and I didn't try RustDesk out until I had left the country where my devices were.
 
