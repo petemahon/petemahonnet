@@ -1,0 +1,28 @@
+{{- /* AI training crawlers. Search and AI retrieval bots are deliberately not listed. */ -}}
+{{- $aiTrainingBots := slice
+  "Amazonbot"
+  "anthropic-ai"
+  "Applebot-Extended"
+  "Bytespider"
+  "CCBot"
+  "ClaudeBot"
+  "cohere-ai"
+  "Diffbot"
+  "Google-Extended"
+  "GPTBot"
+  "meta-externalagent"
+  "MistralAI-Training"
+  "omgili"
+-}}
+# Search and AI retrieval: welcome. AI training: not permitted.
+User-agent: *
+Content-Signal: search=yes,ai-input=yes,ai-train=no
+Allow: /
+
+# AI training crawlers
+{{ range $aiTrainingBots -}}
+User-agent: {{ . }}
+{{ end -}}
+Disallow: /
+
+Sitemap: {{ "sitemap.xml" | absURL }}
